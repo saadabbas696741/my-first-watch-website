@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaTime Watches</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #111;
+    overflow-x: hidden;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+header {
+    width: 100%;
+    background: #000;
+    color: #fff;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    animation: fadeIn 1s ease forwards;
+}
+
+nav {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 16px;
+    position: relative;
+    transition: 0.3s;
+}
+
+nav a::after {
+    content: '';
+    display: block;
+    height: 2px;
+    width: 0;
+    background: #fff;
+    transition: width 0.3s;
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+}
+
+nav a:hover { color: #ddd; }
+nav a:hover::after { width: 100%; }
+
+.hero {
+    width: 100%;
+    height: 60vh;
+    background: url("Hero photo.jpg") center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    animation: fadeIn 1s ease forwards;
+}
+
+.hero-overlay {
+    position: absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.45);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: 50px;
+    margin-bottom: 10px;
+    transition: transform 0.3s;
+}
+
+.hero-content h1:hover { transform: scale(1.05); }
+
+.hero-content p { font-size: 20px; }
+
+.section-title {
+    text-align: center;
+    margin: 40px 0 20px 0;
+    font-size: 28px;
+    font-weight: bold;
+    animation: fadeIn 1s ease forwards;
+}
+
+.products {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 20px;
+    animation: fadeIn 1s ease forwards;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.card:hover { transform: translateY(-5px); }
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.card img:hover { transform: scale(1.05); }
+
+.card-body {
+    padding: 15px;
+    text-align: center;
+}
+
+.card-body h3 {
+    margin: 10px 0 5px 0;
+    transition: transform 0.3s;
+}
+
+.card-body h3:hover { transform: scale(1.03); }
+
+.category-label { font-size: 14px; color: #777; }
+
+.price { font-weight: bold; margin: 10px 0; }
+
+.btn {
+    padding: 8px 12px;
+    background: #000;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 14px;
+    transition: 0.3s, transform 0.3s;
+}
+
+.btn:hover { 
+    background: #333;
+    transform: translateY(-3px);
+}
+</style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div style="font-weight:bold; font-size:22px;">NovaTime</div>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html">Cart</a>
+            <a href="feedback.html">Feedback</a>
+        </div>
+    </nav>
+</header>
+
+<div class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1>NovaTime</h1>
+        <p>Where Style Meets Precision</p>
+    </div>
+</div>
+
+<h2 class="section-title">Our Collection</h2>
+
+<div class="products">
+    <div class="card">
+        <img src="Casio.webp" onclick="openProduct('casio')">
+        <div class="card-body">
+            <h3>Casio MTP-1302D</h3>
+            <div class="category-label">Budget</div>
+            <div class="price">$49</div>
+            <button class="btn" onclick="addToCart('Casio MTP-1302D')">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="Rolex.jpg" onclick="openProduct('rolex')">
+        <div class="card-body">
+            <h3>Rolex Oyster Perpetual 41</h3>
+            <div class="category-label">Luxury</div>
+            <div class="price">$7,000</div>
+            <button class="btn" onclick="addToCart('Rolex Oyster Perpetual 41')">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="AP.jpg" onclick="openProduct('ap')">
+        <div class="card-body">
+            <h3>AP Royal Oak (Blue Dial)</h3>
+            <div class="category-label">Luxury</div>
+            <div class="price">$20,000</div>
+            <button class="btn" onclick="addToCart('AP Royal Oak')">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="TAG Heurer.webp" onclick="openProduct('tag')">
+        <div class="card-body">
+            <h3>TAG Heuer Formula 1</h3>
+            <div class="category-label">Sport</div>
+            <div class="price">$1,000</div>
+            <button class="btn" onclick="addToCart('TAG Heuer Formula 1')">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// UPDATE: Ab ye quantity poochega
+function addToCart(watchName) {
+    // 1. User se poocho kitni watches chahiye
+    let quantity = prompt("How many watches would you like?", "1");
+
+    // 2. Check karo ke user ne cancel to nahi kiya aur number sahi hai
+    if (quantity != null && quantity > 0) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        // 3. Jitni quantity boli, utni baar loop chala kar add karo
+        for (let i = 0; i < quantity; i++) {
+            cart.push(watchName);
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+        alert(quantity + " x " + watchName + "Successfully added. Check cart!");
+    }
+}
+
+function openProduct(productId) {
+    window.location.href = "product.html?id=" + productId;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details - NovaTime</title>
+<style>
+/* --- General Theme --- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #111;
+}
+
+header {
+    width: 100%;
+    background: #000;
+    color: #fff;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+}
+nav {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: 0.3s;
+}
+nav a:hover { color: #ddd; }
+
+/* --- Product Section --- */
+.product-container {
+    max-width: 1000px;
+    margin: 50px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.product-image {
+    flex: 1;
+    min-width: 300px;
+}
+
+.product-image img {
+    width: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid #eee;
+}
+
+.product-info {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.product-title { font-size: 32px; margin-bottom: 10px; }
+.product-price { font-size: 24px; color: #333; font-weight: bold; margin-bottom: 20px; }
+.product-desc { font-size: 16px; color: #555; line-height: 1.6; margin-bottom: 30px; }
+
+/* --- New Quantity Selector Styles (Image Match) --- */
+.qty-label {
+    font-size: 14px;
+    margin-bottom: 8px;
+    display: block;
+    color: #333;
+}
+
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 50px; /* Capsule shape like image */
+    width: fit-content;
+    padding: 5px;
+    margin-bottom: 20px;
+}
+
+.qty-btn {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 5px 15px;
+    color: #333;
+}
+
+.qty-btn:hover { color: #000; font-weight: bold; }
+
+#qty-input {
+    width: 40px;
+    text-align: center;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    outline: none;
+}
+
+/* --- Action Buttons --- */
+.btn {
+    padding: 15px 30px;
+    background: #000; /* Black button */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    text-transform: uppercase;
+    transition: 0.3s;
+    width: 100%;
+    margin-bottom: 10px;
+}
+.btn:hover { background: #333; transform: translateY(-3px); }
+
+.buy-now {
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+}
+.buy-now:hover { background: #f0f0f0; }
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #555;
+    text-decoration: none;
+}
+.back-link:hover { text-decoration: underline; color: #000; }
+
+</style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div style="font-weight:bold; font-size:22px;">NovaTime</div>
+        <div>
+            <a href="index.html">Home</a> 
+            <a href="cart.html">Cart</a>
+        </div>
+    </nav>
+</header>
+
+<div class="product-container">
+    <div class="product-image">
+        <img id="p-img" src="" alt="Watch Image">
+    </div>
+
+    <div class="product-info">
+        <a href="index.html" class="back-link">← Back to Collection</a>
+        <h1 id="p-name" class="product-title">Loading...</h1>
+        <div id="p-price" class="product-price">...</div>
+        <p id="p-desc" class="product-desc">
+            Loading product details...
+        </p>
+
+        <label class="qty-label">Quantity</label>
+        <div class="quantity-selector">
+            <button class="qty-btn" onclick="decreaseQty()">−</button>
+            <input type="text" id="qty-input" value="1" readonly>
+            <button class="qty-btn" onclick="increaseQty()">+</button>
+        </div>
+
+        <button class="btn" onclick="addToCartCurrent()">Add to Cart</button>
+        <button class="btn buy-now" onclick="buyNow()">Buy It Now</button>
+    </div>
+</div>
+
+<script>
+    // 1. WATCH DATABASE
+    const products = {
+        casio: {
+            name: "Casio MTP-1302D",
+            price: "$49.00",
+            img: "Casio.webp", 
+            desc: "A classic design featuring a simple, clean face and date display. The stainless steel band offers durability."
+        },
+        rolex: {
+            name: "Rolex Oyster Perpetual 41",
+            price: "$7,000.00",
+            img: "Rolex.jpg",
+            desc: "The essence of the Oyster Perpetual is essentially a robust and waterproof automatic chronometer wristwatch."
+        },
+        ap: {
+            name: "AP Royal Oak (Blue Dial)",
+            price: "$20,000.00",
+            img: "AP.jpg",
+            desc: "An icon of luxury. With its steel case, octagonal bezel, tapisserie dial and integrated bracelet."
+        },
+        tag: {
+            name: "TAG Heuer Formula 1",
+            price: "$1,000.00",
+            img: "TAG Heurer.webp",
+            desc: "A casual sports watch for a fast-paced life. Features a quartz movement and steel bracelet."
+        }
+    };
+
+    // 2. URL SE ID NIKALNA
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('id');
+
+    // 3. PAGE PAR DATA SHOW KARNA
+    if (productId && products[productId]) {
+        const data = products[productId];
+        document.getElementById("p-name").innerText = data.name;
+        document.getElementById("p-price").innerText = data.price;
+        document.getElementById("p-desc").innerText = data.desc;
+        document.getElementById("p-img").src = data.img;
+    } else {
+        document.querySelector(".product-container").innerHTML = "<h2>Product Not Found</h2>";
+    }
+
+    // --- QUANTITY FUNCTIONS ---
+    function increaseQty() {
+        let input = document.getElementById("qty-input");
+        let value = parseInt(input.value);
+        input.value = value + 1;
+    }
+
+    function decreaseQty() {
+        let input = document.getElementById("qty-input");
+        let value = parseInt(input.value);
+        if (value > 1) {
+            input.value = value - 1;
+        }
+    }
+
+    // 4. ADD TO CART FUNCTION (Updated)
+    function addToCartCurrent() {
+        if (productId && products[productId]) {
+            let watchName = products[productId].name;
+            
+            // Ab quantity prompt se nahi, balki input box se lenge
+            let quantity = parseInt(document.getElementById("qty-input").value);
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            
+            // Jitni quantity select ki hai, utni baar loop chalega
+            for (let i = 0; i < quantity; i++) {
+                cart.push(watchName);
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+            alert(quantity + " x " + watchName + " added to cart!");
+        }
+    }
+
+    function buyNow() {
+        addToCartCurrent();
+        window.location.href = "cart.html"; // Redirect to cart immediately
+    }
+</script>
+
+</body>
+</html>

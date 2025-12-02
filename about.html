@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - NovaTime Watches</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #111;
+    overflow-x: hidden;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+header {
+    width: 100%;
+    background: #000;
+    color: #fff;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    animation: fadeIn 1s ease forwards;
+}
+
+nav {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 16px;
+    position: relative;
+    transition: 0.3s;
+}
+
+nav a::after {
+    content: '';
+    display: block;
+    height: 2px;
+    width: 0;
+    background: #fff;
+    transition: width 0.3s;
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+}
+
+nav a:hover { color: #ddd; }
+nav a:hover::after { width: 100%; }
+
+.hero {
+    width: 100%;
+    height: 60vh;
+    background: url("Hero photo.jpg") center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    animation: fadeIn 1s ease forwards;
+}
+
+.hero-overlay {
+    position: absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.45);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: 50px;
+    margin-bottom: 10px;
+    transition: transform 0.3s;
+}
+
+.hero-content h1:hover { transform: scale(1.05); }
+
+.hero-content p { font-size: 20px; }
+
+.container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 0 20px;
+    animation: fadeIn 1s ease forwards;
+}
+
+h2 { font-size: 28px; margin-bottom: 15px; text-align:center; }
+h3 { font-size: 22px; margin-top: 30px; font-weight: bold; }
+p { font-size: 18px; line-height: 1.6; margin-bottom: 25px; }
+
+footer {
+    background: #000;
+    color: #aaa;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    margin-top: 50px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div style="font-weight:bold; font-size:22px;">NovaTime</div>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html">Cart</a>
+            <a href="feedback.html">Feedback</a>
+        </div>
+    </nav>
+</header>
+
+<div class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1>About NovaTime</h1>
+        <p>Precision, Style, Excellence</p>
+    </div>
+</div>
+
+<div class="container">
+    <h2>Who We Are</h2>
+    <p>NovaTime Watches is dedicated to crafting high-quality timepieces that merge style with precision. Our mission is to deliver reliable, elegant watches that suit every lifestyle and budget.</p>
+
+    <h3>Our Goal</h3>
+    <p>To provide watches that cater to both budget-friendly and luxury markets, ensuring every customer finds their perfect timepiece.</p>
+
+    <h3>Our System</h3>
+    <p>We combine advanced design technology, premium materials, and efficient production methods to ensure excellence in every watch.</p>
+
+    <h3>Our Speciality</h3>
+    <p>Durability, precision, and timeless design. Our watches stand out by blending classic aesthetics with modern innovation.</p>
+
+    <h3>What We Offer</h3>
+    <p>A wide range of watches including budget, luxury, and sporty models. Easy online shopping, secure payments, and worldwide delivery are guaranteed.</p>
+</div>
+
+<footer>
+    2025, NovaTime — Privacy policy · Refund policy · Terms of service · Contact information
+</footer>
+
+</body>
+</html>

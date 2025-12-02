@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback - NovaTime Watches</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #faf6ed;
+    color: #000;
+    overflow-x: hidden;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+header {
+    background: #fff;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    animation: fadeIn 1s ease forwards;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.logo:hover { transform: scale(1.1); }
+
+nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #000;
+    font-size: 16px;
+    position: relative;
+}
+
+nav a::after {
+    content: '';
+    height: 2px;
+    width: 0;
+    bottom: -4px;
+    left: 0;
+    background: #000;
+    position: absolute;
+    transition: 0.3s;
+}
+
+nav a:hover::after { width: 100%; }
+
+.hero {
+    background: url('header.jpg') center/cover no-repeat;
+    height: 320px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-shadow: 0 0 8px rgba(0,0,0,0.7);
+    font-size: 45px;
+    font-weight: bold;
+    animation: fadeIn 1s ease forwards;
+}
+
+.container {
+    width: 80%;
+    margin: 50px auto;
+    background: #ffffffc9;
+    padding: 40px;
+    border-radius: 10px;
+    animation: fadeIn 1s ease forwards;
+    border: 1px solid #ddd;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin: 15px 0 5px;
+}
+
+select, input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+textarea {
+    height: 120px;
+    resize: none;
+}
+
+button {
+    background: #000;
+    color: white;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #333;
+    transform: translateY(-3px);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NovaTime</div>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html">Cart</a>
+        <a href="feedback.html">Feedback</a>
+    </nav>
+</header>
+
+<div class="hero">Feedback</div>
+
+<div class="container">
+
+    <h2 style="margin-bottom: 10px;">We’d Love To Hear From You</h2>
+    <p>Your feedback helps us improve and serve you better.</p>
+
+    <form>
+
+        <label>What best describes your problem?</label>
+        <select required>
+            <option value="" disabled selected>Select an option</option>
+            <option>Order not received</option>
+            <option>Incorrect item delivered</option>
+            <option>Payment issue</option>
+            <option>Website problem</option>
+            <option>Other</option>
+        </select>
+
+        <label>Explain your issue</label>
+        <textarea placeholder="Provide details about your problem..." required></textarea>
+
+        <label>Your Number</label>
+        <input type="text" placeholder="+92XXXXXXXXXX" required>
+
+        <label>Your Gmail</label>
+        <input type="email" placeholder="example@gmail.com" required>
+
+        <button type="submit">Submit Feedback</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
